@@ -100,9 +100,9 @@ def generate_synthetic_benchmark_video(
 
     with av.open(str(out), **open_kwargs) as container:
         stream = container.add_stream(codec, rate=int(fps))
-        stream.cctx.width = width
-        stream.cctx.height = height
-        stream.cctx.pix_fmt = "yuv420p"
+        stream.codec_context.width = width
+        stream.codec_context.height = height
+        stream.codec_context.pix_fmt = "yuv420p"
 
         for idx in range(total_frames):
             if idx < 40:

@@ -30,10 +30,10 @@ def vfr_video(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, list[floa
 
     with av.open(str(p), mode="w") as container:
         stream = container.add_stream("libx264", rate=30)
-        stream.cctx.width = 160
-        stream.cctx.height = 120
-        stream.cctx.pix_fmt = "yuv420p"
-        stream.cctx.time_base = Fraction(1, 1000)
+        stream.codec_context.width = 160
+        stream.codec_context.height = 120
+        stream.codec_context.pix_fmt = "yuv420p"
+        stream.codec_context.time_base = Fraction(1, 1000)
         stream.time_base = Fraction(1, 1000)
 
         for idx, ms in enumerate(pts_ms):
@@ -66,9 +66,9 @@ def multi_container_videos(tmp_path_factory: pytest.TempPathFactory) -> dict[str
         p = d / fname
         with av.open(str(p), mode="w") as container:
             stream = container.add_stream(codec, rate=15)
-            stream.cctx.width = 160
-            stream.cctx.height = 120
-            stream.cctx.pix_fmt = "yuv420p"
+            stream.codec_context.width = 160
+            stream.codec_context.height = 120
+            stream.codec_context.pix_fmt = "yuv420p"
             for i in range(15):
                 img = np.full((120, 160, 3), (i * 15) % 240, dtype=np.uint8)
                 fr = av.VideoFrame.from_ndarray(img, format="rgb24")

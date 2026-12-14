@@ -115,7 +115,7 @@ class VideoReader:
             container.close()
             raise VideoOpenError(f"No video stream found in file: {self._path}")
         stream = container.streams.video[0]
-        stream.cctx.thread_type = "AUTO"
+        stream.codec_context.thread_type = "AUTO"
         is_hw = bool(getattr(stream.codec_context, "is_hwaccel", False))
         return container, stream, is_hw
 
